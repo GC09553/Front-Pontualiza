@@ -1,18 +1,28 @@
 import { useState, type FormEvent } from 'react';
+import type { ILoginDTO } from '../../types/auth.types';
 import './FormLogin.css';
 
 interface FormLoginProps {
-  onNavigate?: (rota: string) => void;
+  onNavigate?: ((rota: string) => void) | undefined;
+  onSubmit: (data: ILoginDTO) => void;
+  error: string;
+  loading: boolean;
 }
 
-export default function FormLogin({ onNavigate }: FormLoginProps) {
+export default function FormLogin({ onNavigate, onSubmit, loading, error }: FormLoginProps) {
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    console.log('Dados de login:', { email, senha });
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    await onSubmit({
+      email: email.trim(),
+      senha
+    });
+
+    //console.log('Dados de login:', { email, senha });
   };
 
   return (
@@ -106,7 +116,17 @@ export default function FormLogin({ onNavigate }: FormLoginProps) {
           </a>
         </div> */}
 
-        <button type="submit" className="btn-entrar">
+        {error && (
+          <p className="mensagem-erro">
+            {error}
+          </p>
+        )}
+
+        <button 
+          type="submit" 
+          className="btn-entrar"
+          disabled={loading}>
+            {loading ? "Entrando..." : "Entrar"}
           <span>Entrar</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="5" y1="12" x2="19" y2="12" />

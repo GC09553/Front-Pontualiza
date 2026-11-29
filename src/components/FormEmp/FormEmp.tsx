@@ -1,13 +1,33 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import './FormEmp.css';
+import type { ICreateAdminDTO } from '../../types/admin.types';
 
 interface FormEmpProps {
-  onNavigate?: (rota: string) => void | undefined;
+  onNavigate?: ((rota: string) => void) | undefined;
+  onSubmit: (data: ICreateAdminDTO) => Promise<void>;
+  error: string;
+  loading: boolean;
 }
 
-export default function FormEmp({ onNavigate }: FormEmpProps) {
+export default function FormEmp({ onNavigate, onSubmit, error, loading }: FormEmpProps) {
+  const [nome, setNome] = useState('');
+  const [email, setEmail] = useState('');
+  const [cnpjEmpresa, setCnpjEmpresa] = useState('');
+  const [nomeEmpresa, setNomeEmpresa] = useState('');
+  const [nomeFantasia, setNomeFantasia] = useState('');
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    await onSubmit({
+      nome: nome.trim(),
+      email: email.trim(),
+      cnpjEmpresa: cnpjEmpresa.trim(),
+      nomeEmpresa: nomeEmpresa.trim(),
+      nomeFantasia: nomeFantasia.trim(),
+    })
+  }
   return (
     <main className="coluna-direita-emp">
       <div className="barra-superior-emp">
@@ -33,7 +53,7 @@ export default function FormEmp({ onNavigate }: FormEmpProps) {
       </div>
 
       <div className="card-formulario-emp">
-        <form>
+        <form onSubmit={handleSubmit}>
           {/* Bloco 1: Dados da empresa */}
           <div className="secao-titulo-icone">
             <div className="caixa-icone-verde">🏢</div>
@@ -45,17 +65,35 @@ export default function FormEmp({ onNavigate }: FormEmpProps) {
 
           <div className="campo-emp">
             <label>Razão social *</label>
-            <input type="text" placeholder="Digite a razão social" />
+            <input 
+              type="text" 
+              placeholder="Digite a razão social" 
+              value={nomeEmpresa}
+              onChange={(e) => setNomeEmpresa(e.target.value)}
+              required
+            />
           </div>
 
           <div className="linha-dupla-emp">
             <div className="campo-emp">
               <label>CNPJ *</label>
-              <input type="text" placeholder="00.000.000/0000-00" />
+              <input 
+                type="text" 
+                placeholder="00.000.000/0000-00" 
+                value={cnpjEmpresa}
+                onChange={(e) => setCnpjEmpresa(e.target.value)}
+                required
+              />
             </div>
             <div className="campo-emp">
               <label>Nome fantasia *</label>
-              <input type="text" placeholder="Como sua empresa é conhecida" />
+              <input 
+                type="text" 
+                placeholder="Como sua empresa é conhecida" 
+                value={nomeFantasia}
+                onChange={(e) => setNomeFantasia(e.target.value)}
+                required
+              />
             </div>
           </div>
 
@@ -71,11 +109,23 @@ export default function FormEmp({ onNavigate }: FormEmpProps) {
           <div className="linha-dupla-emp">
             <div className="campo-emp">
               <label>Nome completo *</label>
-              <input type="text" placeholder="Digite seu nome" />
+              <input 
+                type="text" 
+                placeholder="Digite seu nome" 
+                value={nome}
+                onChange={(e) => setNome(e.target.value)}
+                required
+              />
             </div>
             <div className="campo-emp">
               <label>E-mail profissional *</label>
-              <input type="email" placeholder="nome@empresa.com.br" />
+              <input 
+                type="email" 
+                placeholder="nome@empresa.com.br" 
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
             </div>
           </div>
 
@@ -122,8 +172,17 @@ export default function FormEmp({ onNavigate }: FormEmpProps) {
             </span>
           </label> */}
 
-          <button type="button" className="btn-cadastrar-emp">
-            <span>Cadastrar empresa e administrador</span>
+          {error && (
+            <p style={{ color: "red" }}>
+              {error}
+            </p>
+          )}
+
+          <button 
+            type="submit" 
+            className="btn-cadastrar-emp"
+            disabled={loading}>
+            <span> {loading ? 'Cadastrando...' : 'Cadastrar empresa e administrador'}</span>
             <span>➔</span>
           </button>
         </form>

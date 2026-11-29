@@ -1,12 +1,36 @@
 import ColunaEsq from '../../components/ColunaEsq/ColunaEsq';
 import FormLogin from '../../components/FormLogin/FormLogin';
+
+import type { ILoginDTO } from '../../types/auth.types';
+import authService from '../../services/authService';
+
 import './Login.css';
+import { useState } from 'react';
 
 interface LoginProps {
   onNavigate?: (rota: string) => void;
 }
 
 export default function Login({ onNavigate }: LoginProps) {
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  function handleLogin(data: ILoginDTO) {
+    try{
+      setError("");
+      setLoading(true);
+      
+      authService.login(data);
+
+      onNavigate?.("admin");
+    }catch(error){
+      console.error("Erro ao fazer login:", error);
+
+      setError("Email ou senha incorretos.");
+    }finally{
+      setLoading(false);
+    }
+  }
   return (
     <div className="login-page-container">
       <ColunaEsq
@@ -16,7 +40,12 @@ export default function Login({ onNavigate }: LoginProps) {
 
       <main className="login-lado-direito">
         <div className="login-conteudo-central">
-          <FormLogin onNavigate={onNavigate} />
+          <FormLogin 
+            onNavigate={onNavigate} 
+            onSubmit={handleLogin}
+            error={error}
+            loading={loading}
+          />
 
           <footer className="login-rodape">
             <span>© 2026 Pontualiza</span>

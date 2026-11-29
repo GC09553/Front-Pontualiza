@@ -1,14 +1,9 @@
-export interface LoginData {
-  email: string;
-  password: string;
-}
-
-export interface LoginResponse {
-  token: string;
-  user: {
-    name: string;
+export interface ILoginDTO {
     email: string;
-    role: "admin" | "user";
-  };
+    senha: string;
 }
 
+export interface IUsuarioMock {
+    nome: string;
+    email: string;
+}
