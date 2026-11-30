@@ -1,4 +1,4 @@
-import { createContext } from "react";
+/* import { createContext } from "react";
 import type { LoginData, LoginResponse } from "../types/auth.types";
 
 export interface AuthContextData {
@@ -9,4 +9,4 @@ export interface AuthContextData {
     signOut: () => void;
 }
 
-export const AuthContext = createContext({} as AuthContextData);
+export const AuthContext = createContext({} as AuthContextData); */

@@ -5,6 +5,9 @@ import CadastroEmp from './pages/CadastroEmp/cadastroE';
 import { HomeFuncionario } from './pages/HomeFuncionario';
 import { HomeAdmin } from './pages/HomeAdmin';
 
+import type { ReactNode } from "react";
+import authService from "./services/authService";
+
 function LoginWrapper() {
   const navigate = useNavigate();
   const navegarPara = (rota: string) => {
@@ -39,16 +42,44 @@ function CadastroEmpWrapper() {
   return <CadastroEmp onNavigate={navegarPara} />;
 }
 
+interface RotaProtegidaProps {
+    children: ReactNode;
+    tipo: "admin" | "funcionario";
+}
+
+function RotaProtegida({children,tipo}: RotaProtegidaProps) {
+
+    const usuario = authService.getUsuarioLogado();
+
+    if (!usuario) {
+        return <Navigate to="/" replace />;
+    }
+
+    if (usuario.tipo !== tipo) {
+        return <Navigate to={`/${usuario.tipo}`} replace />;
+    }
+
+    return <>{children}</>;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<LoginWrapper />} />
-        <Route path="/cadastro-funcionario" element={<CadastroFuncWrapper />} />
-        <Route path="/cadastro-empresa" element={<CadastroEmpWrapper />} />
-        <Route path="/funcionario" element={<HomeFuncionario />} />
-        <Route path="/admin" element={<HomeAdmin />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/" element={<LoginWrapper />}/>
+        <Route path="/cadastro-funcionario" element={<CadastroFuncWrapper />}/>
+        <Route path="/cadastro-empresa" element={<CadastroEmpWrapper />}/>
+        <Route path="/funcionario" element={
+            <RotaProtegida tipo="funcionario">
+              <HomeFuncionario />
+            </RotaProtegida>
+          }/>
+        <Route path="/admin" element={
+            <RotaProtegida tipo="admin">
+              <HomeAdmin />
+            </RotaProtegida>
+          }/>
+        <Route path="*" element={<Navigate to="/" replace />}/>
       </Routes>
     </BrowserRouter>
   );

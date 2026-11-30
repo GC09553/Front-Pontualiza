@@ -88,6 +88,154 @@
   font-weight: 500;
 }
 
+/* Formulário de registro de ponto */
+
+.form-ponto {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 100%;
+
+    margin: 16px auto 0;
+}
+
+/* Agrupamento dos campos */
+
+.campo-ponto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    width: 100%;
+    text-align: left;
+}
+
+.campo-ponto label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #344054;
+}
+
+/* Modalidades de trabalho */
+
+.modalidades-ponto {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.modalidades-ponto .opcao-modalidade {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-size: 13px;
+    font-weight: 400;
+    color: #344054;
+
+    cursor: pointer;
+}
+
+/* Botões radio */
+
+.opcao-modalidade input[type="radio"] {
+    width: 14px;
+    height: 14px;
+
+    margin: 0;
+
+    accent-color: #1e6bb8;
+    cursor: pointer;
+}
+
+/* Campos de preenchimento */
+
+.campo-ponto input[type="text"],
+.campo-ponto textarea {
+    width: 100%;
+
+    padding: 9px 10px;
+    box-sizing: border-box;
+
+    border: 1px solid #d9e2ec;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+    color: #344054;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+/* Campos selecionados */
+
+.campo-ponto input[type="text"]:focus,
+.campo-ponto textarea:focus {
+    border-color: #1e6bb8;
+
+    box-shadow: 0 0 0 2px
+        rgba(30, 107, 184, 0.1);
+}
+
+/* Placeholders */
+
+.campo-ponto input::placeholder,
+.campo-ponto textarea::placeholder {
+    color: #98a2b3;
+}
+
+/* Campo de observação */
+
+.campo-ponto textarea {
+    min-height: 48px;
+    resize: vertical;
+}
+
+/* Campo obrigatório */
+
+.campo-obrigatorio {
+    color: #d9534f;
+}
+
+/* Botão de registro */
+
+.botao-ponto {
+    width: 100%;
+}
+
+.botao-ponto button {
+    width: 100%;
+    max-width: none;
+
+    min-height: 36px;
+    padding: 8px 12px;
+
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* Mensagem de erro */
+
+.erro-ponto {
+    padding: 8px 10px;
+
+    background-color: #fef2f2;
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+
+    font-size: 12px;
+    text-align: left;
+}
+
 @media (max-width: 480px) {
   .resumo-grid {
     grid-template-columns: 1fr;

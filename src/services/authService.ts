@@ -1,35 +1,67 @@
 import AdminService from "./adminService";
+import FuncService from "./funcService";
 
-import type { ILoginDTO } from "../types/auth.types";
-import type { Iadmin } from "../types/admin.types";
+import type {ILoginDTO,IUsuarioLogado} from "../types/auth.types";
 
 export class AuthService {
 
     private readonly senhaMock = "12345678";
 
-    public async login(data: ILoginDTO): Promise<Iadmin> {
+    public async login(data: ILoginDTO): Promise<IUsuarioLogado> {
+
+        if (data.senha !== this.senhaMock) {
+            throw new Error("E-mail ou senha incorretos.");
+        }
+
+        const email = data.email.trim().toLowerCase();
 
         const admins = await AdminService.getAdmin();
 
         const admin = admins.find(
-            (admin) =>
-                admin.email.toLowerCase() ===
-                data.email.trim().toLowerCase()
+            (admin) => admin.email.toLowerCase() === email
         );
 
-        if (!admin || data.senha !== this.senhaMock) {
-            throw new Error("E-mail ou senha incorretos.");
+        if (admin) {
+
+            const usuario: IUsuarioLogado = {
+                ...admin,
+                tipo: "admin"
+            };
+
+            sessionStorage.setItem(
+                "usuarioLogado",
+                JSON.stringify(usuario)
+            );
+
+            return usuario;
         }
 
-        sessionStorage.setItem(
-            "usuarioLogado",
-            JSON.stringify(admin)
+        const funcionarios = await FuncService.getFunc();
+
+        const funcionario = funcionarios.find(
+            (funcionario) =>
+                funcionario.email.toLowerCase() === email
         );
 
-        return admin;
+        if (funcionario) {
+
+            const usuario: IUsuarioLogado = {
+                ...funcionario,
+                tipo: "funcionario"
+            };
+
+            sessionStorage.setItem(
+                "usuarioLogado",
+                JSON.stringify(usuario)
+            );
+
+            return usuario;
+        }
+
+        throw new Error("E-mail ou senha incorretos.");
     }
 
-    public getUsuarioLogado(): Iadmin | null {
+    public getUsuarioLogado(): IUsuarioLogado | null {
 
         const usuario = sessionStorage.getItem("usuarioLogado");
 

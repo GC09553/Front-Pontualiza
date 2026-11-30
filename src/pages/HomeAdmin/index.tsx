@@ -7,15 +7,8 @@ import type { MenuItem } from '../../components/Sidebar/index';
 import { Navbar } from '../../components/Navbar';
 import { Button } from '../../components/Button/index';
 import { MetricasAdmin, type MetricasAdminData } from '../../components/MetricasAdmin/MetricasAdmin';
-import {
-  FrequenciaAlertaAdmin,
-  type FrequenciaAdminData,
-  type AlertaAdmin,
-} from '../../components/FrequenciaAlertaAdmin/FrequenciaAlertaAdmin';
-import {
-  RegistrosRecentesAdmin,
-  type RegistroAdmin,
-} from '../../components/RegistrosRecentesAdmin/RegistrosRecentesAdmin';
+import {FrequenciaAlertaAdmin,type FrequenciaAdminData,type AlertaAdmin,} from '../../components/FrequenciaAlertaAdmin/FrequenciaAlertaAdmin';
+import {RegistrosRecentesAdmin,type RegistroAdmin,} from '../../components/RegistrosRecentesAdmin/RegistrosRecentesAdmin';
 import {
   LayoutGrid,
   Users,
@@ -26,6 +19,8 @@ import {
   UserPlus,
   FileSpreadsheet,
 } from 'lucide-react';
+
+import authService from "../../services/authService";
 
 export function HomeAdmin() {
   const navigate = useNavigate();
@@ -113,9 +108,14 @@ export function HomeAdmin() {
 
   const primeiroNome = admin.nome ? admin.nome.split(' ')[0] : 'Admin';
 
+  function handleLogout() {
+    authService.logout();
+    navigate("/");
+}
+
   return (
     <div className="app-container">
-      <Sidebar itens={menuAdmin} onSair={() => console.log('Sair do Admin')} />
+      <Sidebar itens={menuAdmin} onSair={handleLogout}/>
 
       <div className="conteudo-wrapper">
         <Navbar

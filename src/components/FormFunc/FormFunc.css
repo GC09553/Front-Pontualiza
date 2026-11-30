@@ -133,7 +133,8 @@
   color: #334155;
 }
 
-.campo input {
+.campo input,
+.campo select {
   height: 44px;
   background-color: #ffffff;
   color: #1e293b;
@@ -148,8 +149,39 @@
   color: #94a3b8;
 }
 
-.campo input:focus {
+.campo input:focus,
+.campo select:focus {
   border-color: #0077b6;
+}
+
+.campo select {
+    cursor: pointer;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.campo select:invalid {
+    color: #94a3b8;
+}
+
+.campo select option {
+    color: #1e293b;
+}
+
+.campo select:disabled {
+    cursor: not-allowed;
+}
+
+.btn-ativar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.mensagem-erro {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 10px;
 }
 
 .aviso-campo {

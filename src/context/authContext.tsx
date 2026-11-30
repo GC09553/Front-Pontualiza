@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+/* import { useState, type ReactNode } from "react";
 import type { LoginData, LoginResponse } from "../types/auth.types";
 import { loginRequest } from "../services/authService";
 import { AuthContext } from "./authContextObject";
@@ -57,4 +57,4 @@ export function AuthProvider({children}: AuthProviderProps) {
             {children}
         </AuthContext.Provider>
     );
-}
+} */

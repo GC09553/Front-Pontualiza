@@ -1,10 +1,43 @@
 import './FormFunc.css';
 
+import { useState, type FormEvent } from 'react';
+
+import type { Icargo } from '../../types/cargo.types';
+import type { IcreateFuncDTO } from '../../types/func.types';
+
 interface FormularioFuncProps {
   onNavigate?: ((rota: string) => void) | undefined;
+  onSubmit: (data: IcreateFuncDTO) => Promise<void>;
+  cargos: Icargo[];
+  error: string;
+  loading: boolean;
+  loadingCargos: boolean;
 }
 
-export default function FormularioFunc({ onNavigate }: FormularioFuncProps) {
+const matriculaMock = 676767
+
+export default function FormularioFunc({ onNavigate, onSubmit, cargos, error, loading, loadingCargos }: FormularioFuncProps) {
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [cargo, setCargo] = useState("");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>){
+    event.preventDefault();
+
+    if(!cargos.some((item) => item._id === cargo)){
+      return;
+    }
+
+    const data: IcreateFuncDTO = {
+      nome: nome.trim(),
+      email: email.trim(),
+      matricula: matriculaMock,
+      cargo: cargo,
+      ativo: true
+    };
+
+    await onSubmit(data);
+  }
   return (
     <main className="coluna-direita">
       <div className="barra-superior-emp">
@@ -28,7 +61,7 @@ export default function FormularioFunc({ onNavigate }: FormularioFuncProps) {
       </div>
 
       <div className="card-formulario">
-        <form>
+        <form onSubmit={handleSubmit}>
           <div className="secao-convite">
             <div className="caixa-icone">📱</div>
             <div>
@@ -49,18 +82,52 @@ export default function FormularioFunc({ onNavigate }: FormularioFuncProps) {
 
           <div className="campo">
             <label>Nome completo *</label>
-            <input type="text" placeholder="Digite seu nome completo" />
+            <input 
+              type="text" 
+              placeholder="Digite seu nome completo" 
+              value={nome}
+              onChange={(e) => setNome(e.target.value)}
+              required
+            />
           </div>
 
           <div className="linha-dupla">
-            <div className="campo">
-              <label>CPF *</label>
-              <input type="text" placeholder="000.000.000-00" />
+
+          <div className="campo">
+            <label htmlFor="cargo">Cargo *</label>
+            <select
+              id="cargo"
+              value={cargo}
+              onChange={(e) => setCargo(e.target.value)}
+              required
+            >
+              <option value="" disabled>
+                Selecione seu cargo
+              </option>
+
+              {cargos.map((item) => (
+                <option key={item._id} value={item._id}>
+                  {item.nome}
+                </option>
+              ))}
+            </select>
+
             </div>
+
             <div className="campo">
+
               <label>E-mail profissional *</label>
-              <input type="email" placeholder="nome@empresa.com.br" />
+
+              <input
+                type="email"
+                placeholder="nome@empresa.com.br"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+
             </div>
+            
           </div>
 
           <h3 className="titulo-secao">Credenciais de acesso</h3>
@@ -80,8 +147,27 @@ export default function FormularioFunc({ onNavigate }: FormularioFuncProps) {
             - Campos obrigatórios · 8+ caracteres, maiúsculas, minúsculas, número e símbolo.
           </small>
 
-          <button type="button" className="btn-ativar">
-            <span>Ativar acesso</span>
+          {error && (
+            <p style={{ color: "red" }}>
+              {error}
+            </p>
+          )}
+
+          <button 
+            type="submit" 
+            className="btn-ativar"
+            disabled={
+              loading ||
+              loadingCargos ||
+              cargos.length === 0
+            }
+          >
+            <span>
+              {loading
+                ? "Cadastrando..."
+                : "Ativar acesso"
+              }
+            </span>
             <span>➔</span>
           </button>
         </form>

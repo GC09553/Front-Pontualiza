@@ -15,14 +15,23 @@ export default function Login({ onNavigate }: LoginProps) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  function handleLogin(data: ILoginDTO) {
+  async function handleLogin(data: ILoginDTO) {
     try{
       setError("");
       setLoading(true);
       
-      authService.login(data);
+      const usuario = await authService.login(data);
 
-      onNavigate?.("admin");
+      if (usuario.tipo === "admin") {
+
+        onNavigate?.("admin");
+
+      } else {
+
+        onNavigate?.("funcionario");
+
+      }
+      
     }catch(error){
       console.error("Erro ao fazer login:", error);
 
