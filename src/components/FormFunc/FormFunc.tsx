@@ -14,7 +14,7 @@ interface FormularioFuncProps {
   loadingCargos: boolean;
 }
 
-const matriculaMock = 676767
+const matriculaMock = 1234
 
 export default function FormularioFunc({ onNavigate, onSubmit, cargos, error, loading, loadingCargos }: FormularioFuncProps) {
   const [nome, setNome] = useState("");
@@ -63,7 +63,7 @@ export default function FormularioFunc({ onNavigate, onSubmit, cargos, error, lo
       <div className="card-formulario">
         <form onSubmit={handleSubmit}>
           <div className="secao-convite">
-            <div className="caixa-icone">📱</div>
+            {/* <div className="caixa-icone">📱</div> */}
             <div>
               <strong>Convite autorizado</strong>
               <p>Use o link ou código enviado pelo gestor para ativar seu acesso.</p>
