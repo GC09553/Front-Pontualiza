@@ -96,7 +96,7 @@ export function HomeAdmin() {
       if (Array.isArray(dados.alertas)) setAlertas(dados.alertas);
       if (Array.isArray(dados.registros)) setRegistros(dados.registros);
     } catch {
-      setErroApi('Não foi possível carregar os dados da API.');
+      //setErroApi('Não foi possível carregar os dados da API.');
     } finally {
       setCarregando(false);
     }
